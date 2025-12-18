@@ -5,6 +5,8 @@ import {
   refresh,
   forgotPassword,
   resetPassword,
+  registerUser,
+  registerCoach,
   registerViaToken,
   validateRegistrationToken,
 } from "../controllers/authController.js";
@@ -18,6 +20,12 @@ router.post("/logout", logout);
 router.post("/refresh", refresh);
 router.post("/forgot-password", forgotPassword);
 router.post("/reset-password", resetPassword);
+
+// User self registration (user signup - no payment, no team)
+router.post("/register/user", registerUser);
+
+// Coach self registration (coach signup)
+router.post("/register/coach", registerCoach);
 
 // Token-based registration for coach teams
 router.post("/register/coach-team", registerViaToken);

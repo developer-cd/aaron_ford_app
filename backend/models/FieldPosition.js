@@ -34,7 +34,11 @@ const fieldPositionSchema = new mongoose.Schema({
   }
 });
 
-// Ensure only one active position per scenario
-fieldPositionSchema.index({ scenario: 1, isActive: 1 }, { unique: true, partialFilterExpression: { isActive: true } });
+// Ensure only one active position per scenario (for admin positions)
+// Allow multiple inactive positions (for user game sessions)
+fieldPositionSchema.index({ scenario: 1, isActive: 1 }, { 
+  unique: true, 
+  partialFilterExpression: { isActive: true } 
+});
 
 export default mongoose.model('FieldPosition', fieldPositionSchema);
